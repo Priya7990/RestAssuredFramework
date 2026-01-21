@@ -38,8 +38,9 @@ A **Java-based RestAssured API automation framework** for validating REST APIs u
 
 ---
 
-## Project Structure
+## 📁 Project Structure
 
+```text
 RestAssuredFramework/
 │
 ├── src/main/java/
@@ -68,10 +69,9 @@ RestAssuredFramework/
 │ └── LocationAPIValidations.feature # Feature files
 │
 ├── pom.xml # Maven dependencies
-└── README.md # Project documentation
+```
 
 ---
-
 ## Setup & Installation
 1. Clone the repository:
    ```bash
@@ -81,4 +81,25 @@ RestAssuredFramework/
 4. Build the project:
             mvn clean install
 5. Update config.properties with environment-specific values if needed.
+
 ---
+
+### **Running Tests**
+
+```markdown
+### Running Tests
+
+- **Run all tests**:
+  Right-click `TestRunner.java` → Run as → JUnit Test
+
+- **Run tests with specific tags**:
+  Modify `@CucumberOptions` in `TestRunner.java`:
+
+  ```java
+  @CucumberOptions(
+      features = "src/test/resources/features",
+      glue = "stepdefinitions",
+      tags = "@AddLocation and not @Skip", // Run only scenarios with this tag
+      plugin = {"pretty"},
+      monochrome = true
+  )
