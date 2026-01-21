@@ -11,10 +11,7 @@ A **Java-based RestAssured API automation framework** for validating REST APIs u
 - [Setup & Installation](#setup--installation)  
 - [Running Tests](#running-tests)  
 - [Cucumber Tags & Scenarios](#cucumber-tags--scenarios)  
-- [Reporting](#reporting)  
-- [Contributing](#contributing)  
-- [License](#license)  
-
+- [Reporting](#reporting)
 ---
 
 ## Features
@@ -103,3 +100,34 @@ RestAssuredFramework/
       plugin = {"pretty"},
       monochrome = true
   )
+```
+
+---
+###  **Cucumber Tags & Scenarios**
+```markdown
+### Cucumber Tags & Scenarios
+
+- `@AddLocation` – Scenarios for adding a location  
+- `@DeleteLocation` – Scenarios for deleting a location  
+- `@Skip` – Scenarios to skip temporarily  
+
+**Combine tags**:
+```java
+tags = "@AddLocation and not @Skip"
+```
+
+---
+### **Reporting**
+
+- Console output is formatted using the `pretty` plugin.
+- HTML and JSON reports can be generated using Cucumber reporting plugins.
+
+- Configure reporting in `TestRunner.java`
+- Reports will be generated in `target/` folder.
+```java
+plugin = {
+    "pretty",
+    "html:target/cucumber-html-report",
+    "json:target/cucumber.json"
+}
+
